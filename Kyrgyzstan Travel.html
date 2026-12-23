@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kyrgyzstan Travel</title>
+<meta name="claude:search" content="A dark travel landing page prototype for Kyrgyzstan with a trip search panel, top locations, a regional map and tour cards with prices. Booking buttons are a demonstration.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;color-scheme:dark;--bg:#0c0f12;--alt:#141a21;--card:#181c20;--fg:#f2f3f4;--mut:#9aa0a7;--line:#2a3036;--red:#da4f35;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(60px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 Inter,system-ui,sans-serif}
+body:before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1,h2,h3,.logo,.price{font-family:'Space Grotesk',system-ui,sans-serif}
+h2{font-size:28px;margin:0 0 8px;text-align:center}h3{margin:4px 0;font-size:16px}p{color:var(--mut)}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-around;align-items:center;gap:8px;padding:12px}
+nav{display:flex;flex-wrap:wrap;gap:22px;font-size:12px;color:#c8ccd0}.logo{font-size:16px}.logo b{background:var(--red);border-radius:7px;padding:3px 8px;margin-right:8px}
+.hero{text-align:center;padding:90px 16px 60px;background:#1b212b;position:relative;isolation:isolate}
+.hero:before{content:"";position:absolute;inset:20% 0 0;z-index:-1;background:#0e131a;clip-path:polygon(0 30%,12% 20%,23% 0,32% 34%,50% 55%,68% 46%,78% 22%,88% 36%,100% 10%,100% 100%,0 100%)}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.2;margin:20px auto;max-width:560px;background:linear-gradient(100deg,#fff 45%,var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
+.badge{display:inline-block;border:1px solid var(--red);color:var(--red);border-radius:20px;padding:4px 12px;font-size:12px}
+.search{display:flex;flex-wrap:wrap;gap:10px;max-width:598px;margin:30px auto;padding:16px;background:#ffffff0d;border:1px solid var(--line);border-radius:10px;text-align:left}
+label{flex:1 1 125px;font-size:11px;color:var(--mut);text-align:center}
+select,input{display:block;width:100%;margin-top:4px;padding:9px;background:#242a32;color:var(--fg);border:1px solid var(--line);border-radius:7px}
+button{font:600 13px Inter,sans-serif;background:var(--red);color:#fff;border:0;border-radius:7px;padding:11px 18px;cursor:pointer}
+.ghost,.f{background:var(--card);border:1px solid var(--line)}.f[aria-pressed=true]{background:var(--red)}
+section{padding:64px 16px}.w{max-width:810px;margin:auto}.center{text-align:center}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));margin:30px 0}
+.tours{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.ph{height:112px;padding:10px;display:flex;flex-direction:column;justify-content:space-between;font-size:11px}
+.body{padding:14px;color:var(--mut);font-size:12px}.body h3{color:var(--fg)}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:5px;padding:2px 7px;margin:3px 3px 0 0;font-size:11px}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:12px}.price{font-size:18px;color:var(--fg)}
+svg{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;margin-top:20px}
+circle{fill:var(--red);stroke:#da4f3566;stroke-width:12;cursor:pointer}
+.region{background:#20252b;border:1px solid var(--line);border-radius:8px;padding:16px;text-align:center}
+#msg{position:fixed;left:50%;transform:translateX(-50%);bottom:0;margin:0;padding-bottom:env(safe-area-inset-bottom,0px);background:var(--red);border-radius:8px 8px 0 0;width:max-content;max-width:92%;text-align:center}
+</style>
+</head>
+<body>
+<header><a class="logo" href="#top"><b>▲</b>Kyrgyzstan Travel</a><nav><a href="#dest">Destinations</a><a href="#tours">Tours &amp; Activities</a><a href="#map">Map</a></nav><span>🇺🇸 EN</span></header>
+<div class="hero" id="top">
+<span class="badge">✨ New Season 2027: Book Early &amp; Save 15%</span>
+<h1>Discover the Untamed Heart of Central Asia</h1>
+<p>From alpine lakes to nomadic yurts, ancient Silk Road caravanserais to towering peaks. Your adventure begins here.</p>
+<div class="search">
+<label>Region<select id="reg"></select></label>
+<label>Activity<select><option>Trekking</option><option>Horse riding</option><option>Culture</option></select></label>
+<label>Dates<input type="date"></label>
+<label>Guests<select><option>2 Guests</option><option>4 Guests</option><option>6 Guests</option></select></label>
+<button id="plan">Plan Your Adventure →</button></div>
+<small>📍 42.8746° N, 74.5698° E &nbsp; 📅 Best: Jun–Sep &nbsp; 👥 Group: 2–12</small>
+</div>
+<section id="dest"><h2>Top 5 Epic Locations</h2><p class="center">Handpicked destinations showcasing the raw beauty and cultural richness of Kyrgyzstan.</p><div class="grid" id="places" style="max-width:810px;margin:30px auto"></div></section>
+<section id="map" style="background:var(--alt)"><div class="w"><h2>Interactive Regions Map</h2><p class="center">Tap a marker to see the region.</p>
+<div class="center" id="filters"></div>
+<svg viewBox="316 162 648 440" role="img" aria-label="Simplified map of Kyrgyzstan"><polygon fill="#14201d" points="494,323 576,340 585,310 613,301 685,322 705,316 863,323 888,341 920,349 912,360 833,388 815,408 750,414 731,446 677,440 643,449 594,472 601,485 586,497 490,504 429,488 372,492 377,462 440,472 450,455 490,460 540,432 540,418 495,397 458,410 421,390 462,358 448,353 460,330"/><g id="dots"></g></svg>
+<p class="center" id="info" role="status">7 regions</p><div class="grid" id="regions"></div></div></section>
+<section id="tours"><div class="w"><h2>Tours &amp; Activities</h2><p class="center">Curated adventures for every type of traveler, from day hikes to mountaineering.</p><div class="grid tours" id="list"></div></div></section>
+<p class="center">Prototype: prices, ratings, discount and location counts are sample data.</p>
+<p id="msg" role="status"></p>
+<script>
+const $=id=>document.getElementById(id);
+const bg=['#e59866,#34495e','#a9c47f,#2e5339','#bcdbe3,#1f5f73','#c7a77b,#4e3b31','#8fc1e8,#2d4a3a','#9aa7b5,#242c36'];
+const ph=(i,top,bottom)=>`<div class="ph" style="background:linear-gradient(${bg[i]})"><span>${top}</span><span>${bottom}</span></div>`;
+const tags=s=>s.split(',').map(t=>`<span class="tag">${t}</span>`).join('');
+async function loadData(){
+  try{
+    const [regions,destinations,tours]=await Promise.all([
+      fetch('/api/regions/').then(r=>{if(!r.ok)throw new Error('Regions request failed');return r.json()}),
+      fetch('/api/destinations/').then(r=>{if(!r.ok)throw new Error('Destinations request failed');return r.json()}),
+      fetch('/api/tours/').then(r=>{if(!r.ok)throw new Error('Tours request failed');return r.json()})
+    ]);
+    const markerPositions={
+      'Issyk-Kul':[769,341],'Naryn':[693,397],'Osh':[541,442],'Chuy':[632,325],
+      'Talas':[475,341],'Batken':[440,467],'Jalal-Abad':[551,416]
+    };
+    $('reg').innerHTML='';
+    $('dots').innerHTML='';
+    $('regions').innerHTML='';
+    regions.forEach(r=>{
+      $('reg').add(new Option(r.name));
+      const pos=markerPositions[r.name]||[600,400];
+      $('dots').innerHTML+=`<circle cx="${pos[0]}" cy="${pos[1]}" r="7" tabindex="0" data-r="${r.name}: ${r.location_count} locations"><title>${r.name}</title></circle>`;
+      $('regions').innerHTML+=`<div class="region">📍<h3>${r.name}</h3>${r.name_ky}<br><small>${r.location_count} locations</small></div>`;
+    });
+    $('places').innerHTML=destinations.slice(0,5).map((p,i)=>`<article class="card">${ph(i,'',p.region+' Region')}<div class="body"><h3>${p.name}</h3>${tags(p.tags)}<p>${p.elevation?'Elevation: '+p.elevation+' m<br>':''}${p.coordinates}</p></div></article>`).join('');
+    $('list').innerHTML=tours.map((t,i)=>`<article class="card">${ph((i+1)%6,tags(t.tags),'★ '+t.rating+' ('+t.review_count+')')}<div class="body">${t.region}<h3>${t.name}</h3>${t.duration} · 2–10 people<br>${t.difficulty}<div class="row"><span class="price">${t.price} <small>USD</small></span><button data-t="${t.id}" data-name="${t.name}">Book Now →</button></div></div></article>`).join('');
+  }catch(error){
+    $('msg').textContent='Backend error: '+error.message;
+  }
+}
+loadData();
+$('dots').onclick=$('dots').onfocusin=e=>{if(e.target.dataset.r)$('info').textContent=e.target.dataset.r};
+['All 47','Lakes 12','Gorges 15','History 8','Yurt Camps 12'].forEach((n,i)=>{const b=document.createElement('button');b.className='f';b.textContent=n;b.setAttribute('aria-pressed',!i);b.onclick=()=>{[...$('filters').children].forEach(x=>x.setAttribute('aria-pressed',x===b));$('info').textContent=n+' (demo: markers are not filtered)'};$('filters').append(b,' ')});
+$('plan').onclick=()=>$('tours').scrollIntoView();
+$('list').onclick=async e=>{
+  const b=e.target.closest('[data-t]');
+  if(!b)return;
+  const guestName=prompt('Guest name');
+  if(!guestName)return;
+  const email=prompt('Email');
+  if(!email)return;
+  try{
+    const response=await fetch('/api/bookings/',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({tour:b.dataset.t,guest_name:guestName,email,guests:2,date:$('top').querySelector('input[type=date]').value||null})
+    });
+    const result=await response.json();
+    if(!response.ok)throw new Error(JSON.stringify(result));
+    $('msg').textContent='Booked: '+b.dataset.name+' (#'+result.id+')';
+  }catch(error){
+    $('msg').textContent='Booking failed: '+error.message;
+  }
+  setTimeout(()=>$('msg').textContent='',4000);
+};
+</script>
+</body>
+</html>
