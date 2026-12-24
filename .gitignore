@@ -1,0 +1,13 @@
+# Python / Django
+__pycache__/
+*.py[cod]
+*.log
+.env
+.env.*
+!.env.example
+staticfiles/
+media/
+
+# Virtual environments
+venv/
+.venv/
